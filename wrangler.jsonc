@@ -2,17 +2,27 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tesisuniversidadperu",
   "compatibility_date": "2026-11-01",
-  // Sitio estático (next build con output: "export" → out/) servido por Cloudflare, sin código
-  // de Worker: los formularios abren WhatsApp. /entrada redirige con public/_redirects.
+  // Sitio estático (next build con output: "export" → out/) servido por Cloudflare.
+  // El Worker solo atiende /api/contacto: reenvía el formulario al PHP del hosting (ver
+  // hosting/LEEME.md). /entrada redirige con public/_redirects.
+  "main": "worker/index.js",
   "workers_dev": true,
-  // Cuando tesisuniversidadperu.com esté en Cloudflare (hoy sus DNS están en nameserveit.com y
-  // sirven el WordPress), se agrega aquí:
+  // Cuando tesisuniversidadperu.com esté en Cloudflare (y sin registros A/CNAME en la raíz
+  // ni en www), se agrega aquí:
   // "routes": [
   //   { "pattern": "tesisuniversidadperu.com", "custom_domain": true },
   //   { "pattern": "www.tesisuniversidadperu.com", "custom_domain": true }
   // ],
+  "vars": {
+    // PHP del formulario en el hosting (cPanel), compartido con Excelsius y BeSocial.
+    "FORMULARIO_URL": "https://formularios.excelsius.biz/api/tesisuniversidadperu.php"
+  },
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
+    // Solo el formulario pasa por el Worker. El resto (HTML, CSS, JS, imágenes) lo sirve
+    // Cloudflare directo: gratis y sin contar en el límite diario de requests del plan gratis.
+    "run_worker_first": ["/api/*"],
     // Mismas URLs que WordPress: con barra final (/contacto/).
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
