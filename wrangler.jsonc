@@ -7,12 +7,11 @@
   // hosting/LEEME.md). /entrada redirige con public/_redirects.
   "main": "worker/index.js",
   "workers_dev": true,
-  // Cuando tesisuniversidadperu.com esté en Cloudflare (y sin registros A/CNAME en la raíz
-  // ni en www), se agrega aquí:
-  // "routes": [
-  //   { "pattern": "tesisuniversidadperu.com", "custom_domain": true },
-  //   { "pattern": "www.tesisuniversidadperu.com", "custom_domain": true }
-  // ],
+  // www → sin www lo hace una Redirect Rule de Cloudflare (no gasta requests del Worker).
+  "routes": [
+    { "pattern": "tesisuniversidadperu.com", "custom_domain": true },
+    { "pattern": "www.tesisuniversidadperu.com", "custom_domain": true }
+  ],
   "vars": {
     // PHP del formulario en el hosting (cPanel), compartido con Excelsius y BeSocial.
     "FORMULARIO_URL": "https://formularios.excelsius.biz/api/tesisuniversidadperu.php"
