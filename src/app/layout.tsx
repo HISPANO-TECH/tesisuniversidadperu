@@ -42,6 +42,8 @@ export const metadata: Metadata = {
   description:
     "¿Necesitas asesoría de tesis universitaria en Perú? Especialistas en UNMSM, PUCP, UCV, UPC y más. ¡Consulta gratis!",
   applicationName: SITE.name,
+  // Misma etiqueta que tenía el WordPress: mantiene verificada la propiedad de Search Console.
+  verification: { google: "Ss9uRIIF9QtnAK2Sd9EQcrO3kr1BfbqJJV0gVDQ-Bto" },
   icons: { icon: "/images/logo-icon.webp", apple: "/images/logo-icon.webp" },
   openGraph: {
     type: "website",
